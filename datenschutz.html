@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<script>/* Sprache DE/RU: ?de und ?ru in der Adresse, sonst die letzte Wahl */(()=>{const H=document.documentElement,q=location.search;let l="";try{l=localStorage.getItem("spr")||""}catch(e){}if(/[?&]ru(=|&|$)/.test(q)){l="ru";try{localStorage.setItem("spr","ru")}catch(e){}}if(/[?&]de(=|&|$)|original/.test(q))l="de";window._load=f=>{window._ruReady=f;if(window.RU)return f();const s=document.createElement("script");s.src="ru.js?v=1";s.onerror=()=>{H.classList.remove("ruw")};document.head.appendChild(s)};if(l==="ru"){H.lang="ru";H.classList.add("ruw");setTimeout(()=>H.classList.remove("ruw"),2500);_load(()=>{const go=()=>{RU.on();H.classList.remove("ruw")};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})}})()</script>
+<script>/* Sprache DE/RU: ?de und ?ru in der Adresse, sonst die letzte Wahl */(()=>{const H=document.documentElement,q=location.search;let l="";try{l=localStorage.getItem("spr")||""}catch(e){}if(/[?&]ru(=|&|$)/.test(q)){l="ru";try{localStorage.setItem("spr","ru")}catch(e){}}if(/[?&]de(=|&|$)|original/.test(q))l="de";window._load=f=>{window._ruReady=f;if(window.RU)return f();const s=document.createElement("script");s.src="ru.js?v=2";s.onerror=()=>{H.classList.remove("ruw")};document.head.appendChild(s)};if(l==="ru"){H.lang="ru";H.classList.add("ruw");setTimeout(()=>H.classList.remove("ruw"),2500);_load(()=>{const go=()=>{RU.on();H.classList.remove("ruw")};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f8f9">
 <script>if(/original|[?&]de(=|&|$)/.test(location.search)){document.documentElement.setAttribute("translate","no");document.write('<meta name="google" content="notranslate">')}</script>
@@ -1423,7 +1423,7 @@ const keep=f=>{const y=(document.querySelector("header")||document.body).getBoun
 B.forEach(b=>b.addEventListener("click",()=>{const l=b.dataset.spr;if(l===H.lang)return;try{localStorage.setItem("spr",l)}catch(e){}
 if(/translated-/.test(H.className)||/[?&](de|ru)(=|&|$)/.test(location.search)){location.href=location.pathname+(l==="ru"?"?ru":"");return}
 if(l==="ru")_load(()=>keep(()=>RU.on()));else keep(()=>RU.off())}))
-if(H.lang!=="ru")addEventListener("load",()=>setTimeout(()=>{const l=document.createElement("link");l.rel="prefetch";l.href="ru.js?v=1";document.head.appendChild(l)},1500))})();
+if(H.lang!=="ru")addEventListener("load",()=>setTimeout(()=>{const l=document.createElement("link");l.rel="prefetch";l.href="ru.js?v=2";document.head.appendChild(l)},1500))})();
 </script>
 </body>
 </html>
