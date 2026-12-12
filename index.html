@@ -3,6 +3,7 @@
 <head>
 <script>/* ?de in der Adresse: Seite nicht automatisch übersetzen (zur Ansicht auf Deutsch) */if(/[?&]de(=|&|$)/.test(location.search)){document.documentElement.setAttribute("translate","no");document.documentElement.classList.add("notranslate");document.write('<meta name="google" content="notranslate">')}</script>
 <meta charset="utf-8">
+<script>/* Sprache DE/RU: ?de und ?ru in der Adresse, sonst die letzte Wahl */(()=>{const H=document.documentElement,q=location.search;let l="";try{l=localStorage.getItem("spr")||""}catch(e){}if(/[?&]ru(=|&|$)/.test(q)){l="ru";try{localStorage.setItem("spr","ru")}catch(e){}}if(/[?&]de(=|&|$)|original/.test(q))l="de";window._load=f=>{window._ruReady=f;if(window.RU)return f();const s=document.createElement("script");s.src="ru.js?v=1";s.onerror=()=>{H.classList.remove("ruw")};document.head.appendChild(s)};if(l==="ru"){H.lang="ru";H.classList.add("ruw");setTimeout(()=>H.classList.remove("ruw"),2500);_load(()=>{const go=()=>{RU.on();H.classList.remove("ruw")};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f8f9">
 <script>if(/original/.test(location.search)){document.documentElement.setAttribute("translate","no");document.write('<meta name="google" content="notranslate">')}</script>
@@ -1456,6 +1457,95 @@ html{scrollbar-gutter:stable}
 "sameAs":["https://www.phorest.com/salon/hairbeautylounge1"],
 "potentialAction":{"@type":"ReserveAction","target":"https://www.phorest.com/salon/hairbeautylounge1"}}
 </script>
+<style>@font-face {
+  font-family: 'Allura';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(GreatVibes-400-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(CormorantGaramond-500i-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(CormorantGaramond-500-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(CormorantGaramond-500-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(Inter-300-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(Inter-300-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(Inter-300-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(Inter-300-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* Sprache DE/RU */
+html.ruw body{visibility:hidden}
+.spr{display:inline-flex;align-items:center;flex-shrink:0;margin:0 14px 0 10px}
+.spr button{border:0;background:none;cursor:pointer;font:600 12.5px/1 Inter,sans-serif;letter-spacing:.06em;color:var(--muted);padding:13px 7px;position:relative}
+.spr button+button::before{content:"";position:absolute;left:0;top:50%;height:12px;margin-top:-6px;border-left:1px solid #c9ced3}
+.spr button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-color:#b5838c;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.spr button:hover{color:var(--ink)}
+.nav > .btn.small{min-width:129px;text-align:center}
+@media (max-width:900px){.spr{margin:0 8px 0 4px}.spr button{padding:15px 7px}}
+.rulegal{display:none}
+html[lang="ru"] .rulegal{display:block;font-size:14px;color:var(--muted);margin:0 0 18px}
+@media (max-width:900px){header.atop .nav .logo{position:absolute}}
+.today i{flex-shrink:0}
+html[lang="ru"] .hshort{letter-spacing:.07em}
+@media (max-width:900px){html[lang="ru"] .hshort{white-space:normal;line-height:1.75;text-wrap:balance}}
+html[lang="ru"] .rvnote{white-space:normal}
+html[lang="ru"] .hsel{max-width:none}
+@media (min-width:1101px){.nav .logo{margin-right:78px}.nav .hphone{margin-left:12px}.spr{margin:0 10px 0 6px}}
+@media (min-width:1101px) and (max-width:1439px){.nav ul{gap:20px}.nav ul a{letter-spacing:.09em}}
+@media (min-width:901px) and (max-width:1000px){.nav ul{gap:11px;margin-left:80px}.nav ul a{letter-spacing:.04em;font-size:11.5px}.nav .hphone{margin-left:0;padding:10px 2px}.spr{margin:0 2px}.spr button{padding:13px 5px}.nav > .btn.small{margin-left:4px}}
+@media (max-width:400px){.nav .logo{font-size:12px;margin-right:6px}.nav .hphone{padding:10px 4px}.spr{margin:0 4px 0 2px}.spr button{padding:15px 5px}}
+@media (max-width:340px){.nav .logo .lb{display:none}}
+html[lang="ru"] .gchips{flex-wrap:wrap}
+@media (min-width:701px) and (max-width:1179px){html[lang="ru"] .hshort{white-space:normal;max-width:330px;line-height:1.75;text-wrap:balance}html[lang="ru"] .brands li>span{letter-spacing:.02em;font-size:10.5px}}
+</style>
 </head>
 <body id="top">
 
@@ -1471,6 +1561,7 @@ html{scrollbar-gutter:stable}
       <li><a href="#kontakt">Kontakt</a></li>
     </ul>
     <a class="hphone" href="tel:+49758151698" aria-label="Anrufen: 07581 51698"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>07581&nbsp;51698</span></a>
+    <div class="spr notr" role="group" aria-label="Sprache / Язык"><button type="button" data-spr="de" lang="de" aria-label="Deutsch">DE</button><button type="button" data-spr="ru" lang="ru" aria-label="Русский">RU</button></div>
     <button class="btn small" data-book>Termin buchen</button>
     <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
@@ -1625,7 +1716,7 @@ html{scrollbar-gutter:stable}
           <div class="kicker">Geschenkidee</div>
           <h2>Geschenkkarten</h2>
           <p style="margin:12px 0 18px">Kauft eure Geschenkkarte online und verschenkt sie per E-Mail, zum Ausdrucken oder direkt aufs Handy. Geschenkkarten bekommt ihr außerdem bei uns im Salon.</p>
-          <div class="amts" id="amts"><button class="amt on">50&nbsp;€</button><button class="amt">100&nbsp;€</button><button class="amt">150&nbsp;€</button><button class="amt">Wunschbetrag</button></div>
+          <div class="amts" id="amts"><button class="amt on">50&nbsp;€</button><button class="amt">100&nbsp;€</button><button class="amt">150&nbsp;€</button><button class="amt" data-w="1">Wunschbetrag</button></div>
           <p class="gbnote">Beim Online-Kauf kommen 5&nbsp;% dazu&nbsp;· <span id="gbonus">Wert 52,50&nbsp;€</span></p>
           <div class="wunsch" id="wunsch" hidden><label for="wbet">Euer Betrag</label><div class="wrow"><input id="wbet" type="number" min="10" max="1000" step="5" inputmode="numeric" placeholder="75"><span>€</span></div></div>
           <button class="btn gold" id="gbuy">Geschenkkarte kaufen</button>
@@ -1692,7 +1783,7 @@ html{scrollbar-gutter:stable}
   <ul class="plist"><li><svg class="pic" aria-hidden="true"><use href="#i-damen"/></svg><b>Damen</b><span>Individuelle Schnitte, stylische Farben und Strähnentechniken.</span></li><li><svg class="pic" aria-hidden="true"><use href="#i-herren"/></svg><b>Herren</b><span>Modische Schnitte und perfekte Styles.</span></li><li><svg class="pic" aria-hidden="true"><use href="#i-kinder"/></svg><b>Kinder</b><span>Liebevolle Haarschnitte für unsere Kleinen.</span></li><li><svg class="pic" aria-hidden="true"><use href="#i-farbe"/></svg><b>Farb- &amp; Strähnentechniken</b><span>Alle Techniken. Professionell, kreativ, mit Herz.</span></li><li><svg class="pic" aria-hidden="true"><use href="#i-ext"/></svg><b>Extensions</b><span>Mehr Länge und Fülle mit Tape, Bonding oder Nano-Ringen.</span></li><li><svg class="pic" aria-hidden="true"><use href="#i-hoch"/></svg><b>Hochsteckfrisuren &amp; Make-up</b><span>Frisur und Make-up für euren großen Tag.</span></li><li><svg class="pic" aria-hidden="true"><use href="#i-wax"/></svg><b>Ganzkörper-Waxing</b><span>Glatte, gepflegte Haut am ganzen Körper.</span></li><li><svg class="pic" aria-hidden="true"><use href="#i-faden"/></svg><b>Augenbrauen mit Faden<em class="only">Nur bei Sarah</em></b><span>Zupfen in Fadentechnik.</span></li></ul>
   <button class="btn" type="button" data-bookwith="Sarah">Termin bei Sarah buchen</button>
 </dialog>
-<dialog id="impressum" class="legal" aria-labelledby="imph">
+<dialog id="impressum" class="notr legal" aria-labelledby="imph">
   <button class="lx" type="button" aria-label="Schließen">×</button>
   <h2 id="imph" class="serif">Impressum</h2>
   <p class="lsub">Angaben gemäß §&nbsp;5 DDG</p>
@@ -1703,7 +1794,7 @@ html{scrollbar-gutter:stable}
   <p>Zuständige Kammer:<br>Handwerkskammer Reutlingen<br>Hindenburgstraße 58, 72762 Reutlingen</p>
   <p>Berufsbezeichnung: Friseurmeisterin (verliehen in der Bundesrepublik Deutschland)<br>Berufsrechtliche Regelungen: Handwerksordnung (HwO), einsehbar unter <a class="nw" href="https://www.gesetze-im-internet.de/hwo/" target="_blank" rel="noopener">www.gesetze-im-internet.de/hwo</a></p>
 </dialog>
-<dialog id="datenschutz" class="legal ds" aria-labelledby="dsh"><button class="lx" type="button" aria-label="Schließen">×</button>
+<dialog id="datenschutz" class="notr legal ds" aria-labelledby="dsh"><button class="lx" type="button" aria-label="Schließen">×</button>
   <h2 id="dsh" class="serif">Datenschutz</h2>
   <p class="lsub">Stand: Oktober 2026</p>
   <h3>1. Verantwortliche</h3>
@@ -2062,7 +2153,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const hero=document.
 (()=>{const k=document.getElementById("kontakt"),sb=document.querySelector(".sticky");if(!k||!sb)return;new IntersectionObserver(es=>es.forEach(e=>sb.classList.toggle("near",e.isIntersecting)),{threshold:0,rootMargin:"0px 0px -35% 0px"}).observe(k)})();
 /* Wunschbetrag + Demo-Hinweis */
 (()=>{const w=document.getElementById("wunsch"),i=document.getElementById("wbet"),v=document.getElementById("gval"),gb=document.getElementById("gbonus");
- document.querySelectorAll(".amt").forEach(b=>b.addEventListener("click",()=>{w.hidden=b.textContent!=="Wunschbetrag";if(!w.hidden)setTimeout(()=>i.focus(),50)}));
+ document.querySelectorAll(".amt").forEach(b=>b.addEventListener("click",()=>{w.hidden=!b.dataset.w;if(!w.hidden)setTimeout(()=>i.focus(),50)}));
  i.addEventListener("input",()=>{const n=parseFloat(i.value);if(n>=10&&n<=1000){v.textContent=(n%1===0?n.toLocaleString("de-DE"):n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}))+"\u00A0€";v.classList.remove("long");const t=n*1.05;gb.textContent="Wert "+(t%1===0?t.toLocaleString("de-DE"):t.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2}))+"\u00A0€"}else{v.textContent=n>1000?"Höchstens 1000\u00A0€":n>0?"Mindestens 10\u00A0€":"Euer Wunschbetrag";v.classList.add("long");gb.textContent="Wert nach Wahl"}});
  document.getElementById("gbuy").onclick=()=>phGo(PH);})();
 /* Gutschein: Betrag schon beim Überfahren zeigen */
@@ -2073,7 +2164,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const hero=document.
  box.addEventListener("mouseleave",()=>{if(saved){v.textContent=saved[0];gb.textContent=saved[1];v.classList.toggle("long",saved[2]);saved=null}})})();
 /* voucher amounts */
 document.querySelectorAll(".amt").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("on")));
-document.querySelectorAll(".amt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".amt").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed",false)});b.classList.add("on");b.setAttribute("aria-pressed",true);const v=document.getElementById("gval");v.textContent=b.textContent==="Wunschbetrag"?"Euer Wunschbetrag":b.textContent;v.classList.toggle("long",b.textContent==="Wunschbetrag");{const n=parseFloat(b.textContent),gb=document.getElementById("gbonus");gb.textContent=isNaN(n)?"Wert nach Wahl":"Wert "+((n*1.05)%1===0?String(n*1.05):(n*1.05).toLocaleString("de-DE",{minimumFractionDigits:2}))+"\u00A0€"}v.style.transform="scale(1.12)";setTimeout(()=>v.style.transform="",250)});
+document.querySelectorAll(".amt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".amt").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed",false)});b.classList.add("on");b.setAttribute("aria-pressed",true);const v=document.getElementById("gval");v.textContent=b.dataset.w?"Euer Wunschbetrag":b.textContent;v.classList.toggle("long",!!b.dataset.w);{const n=parseFloat(b.textContent),gb=document.getElementById("gbonus");gb.textContent=isNaN(n)?"Wert nach Wahl":"Wert "+((n*1.05)%1===0?String(n*1.05):(n*1.05).toLocaleString("de-DE",{minimumFractionDigits:2}))+"\u00A0€"}v.style.transform="scale(1.12)";setTimeout(()=>v.style.transform="",250)});
 /* Fotos der Leistungskarten erst kurz vor dem Sichtbarwerden laden */
 {const lz=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.backgroundImage=`url(${e.target.dataset.bg})`;lz.unobserve(e.target)}}),{rootMargin:"500px 0px"});document.querySelectorAll("[data-bg]").forEach(el=>lz.observe(el))}
 /* Öffnungszeiten interaktiv */
@@ -2099,5 +2190,15 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const 
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 <script>/* Maus/Touch: kein Fokusrahmen; Tastatur: Rahmen */(function(){var h=document.documentElement;addEventListener("pointerdown",function(){h.classList.add("ptr")},true);addEventListener("keydown",function(e){if(e.key==="Tab"||e.key.indexOf("Arrow")===0)h.classList.remove("ptr")},true)})()</script>
+<script>
+/* Umschalter DE/RU: Lesestelle bleibt stehen */
+(()=>{const H=document.documentElement,B=[...document.querySelectorAll("[data-spr]")];
+const mark=()=>B.forEach(b=>b.setAttribute("aria-pressed",b.dataset.spr===H.lang));mark();new MutationObserver(mark).observe(H,{attributes:true,attributeFilter:["lang"]});
+const keep=f=>{const y=(document.querySelector("header")||document.body).getBoundingClientRect().bottom+8;let e=null;if(scrollY>40)for(const x of document.querySelectorAll("main section,main section .head,main section h2,main .card,main h3,main p"))if(x.getBoundingClientRect().top<=y+60&&x.getBoundingClientRect().bottom>y)e=x;const t=e&&e.getBoundingClientRect().top;f();if(e){const s=H.style.scrollBehavior;H.style.scrollBehavior="auto";scrollBy(0,e.getBoundingClientRect().top-t);H.style.scrollBehavior=s}};
+B.forEach(b=>b.addEventListener("click",()=>{const l=b.dataset.spr;if(l===H.lang)return;try{localStorage.setItem("spr",l)}catch(e){}
+if(/translated-/.test(H.className)||/[?&](de|ru)(=|&|$)/.test(location.search)){location.href=location.pathname+(l==="ru"?"?ru":"");return}
+if(l==="ru")_load(()=>keep(()=>RU.on()));else keep(()=>RU.off())}))
+if(H.lang!=="ru")addEventListener("load",()=>setTimeout(()=>{const l=document.createElement("link");l.rel="prefetch";l.href="ru.js?v=1";document.head.appendChild(l)},1500))})();
+</script>
 </body>
 </html>
