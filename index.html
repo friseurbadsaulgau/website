@@ -1365,6 +1365,7 @@ dialog.legal.ds .lx{position:sticky;top:0;float:right;margin:-20px -14px 0 0;bac
   .reviews .rv{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 16px;scrollbar-width:none}
   .reviews .rv::-webkit-scrollbar{display:none}
   .reviews .rv .q{flex:0 0 84%;max-width:420px;scroll-snap-align:start;scroll-margin-left:20px}
+  .reviews .rv{overflow-y:hidden!important}
 }
 
 /* Kennzeichnung KI-Bilder (Art. 50 KI-Verordnung): klein, unten rechts */
@@ -1810,7 +1811,7 @@ html[lang="ru"] .gchips{flex-wrap:wrap}
   <h3>6. Geschenkkarten</h3>
   <p>Beim Kauf einer Geschenkkarte verarbeiten wir die Angaben, die für Kauf, Zahlung und Versand nötig sind (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO). Die Zahlung läuft über Phorest und dessen Zahlungsdienstleister. Rechnungsdaten bewahren wir so lange auf, wie das Gesetz es verlangt.</p>
   <h3>7. Google Maps</h3>
-  <p>Die Karte wird erst geladen, wenn Sie auf „Karte laden“ klicken. Dann werden Daten wie Ihre IP-Adresse an Google übertragen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei ist eine Übermittlung in die USA möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Ihre Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO).</p>
+  <p>Die Karte wird erst geladen, wenn Sie auf „Karte anzeigen“ klicken. Dann werden Daten wie Ihre IP-Adresse an Google übertragen (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei ist eine Übermittlung in die USA möglich; Google ist nach dem EU-US Data Privacy Framework zertifiziert. Rechtsgrundlage ist Ihre Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO).</p>
   <h3>8. Schriftarten</h3>
   <p>Die Schriftarten sind direkt auf dieser Website gespeichert. Beim Laden der Seite wird keine Verbindung zu Google oder anderen Schriftanbietern aufgebaut.</p>
   <h3>9. Instagram</h3>
@@ -1819,7 +1820,7 @@ html[lang="ru"] .gchips{flex-wrap:wrap}
   <p>Wir zeigen eine Auswahl öffentlicher Google-Bewertungen mit den dort angezeigten Namen (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Wer hier nicht genannt werden möchte, schreibt uns eine <span class="nw">E-Mail</span> – dann nehmen wir die Bewertung von unserer Website.</p>
   <h3>11. Ihre Rechte</h3>
   <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung Ihrer Daten, auf Datenübertragbarkeit sowie auf Widerspruch (Art.&nbsp;15–21 DSGVO). Eine Einwilligung können Sie jederzeit für die Zukunft widerrufen. Schreiben Sie uns dazu einfach eine <span class="nw">E-Mail</span>.</p>
-  <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße&nbsp;20, 70173 Stuttgart.</p>
+  <p>Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Heilbronner Straße&nbsp;35, 70191 Stuttgart.</p>
 </dialog>
 <footer>© Hair &amp; Beauty Lounge&nbsp;· Kirchplatz 4&nbsp;· Bad&nbsp;Saulgau<span class="fsep">&nbsp;· </span><a href="https://www.instagram.com/hairandbeauty_lounge_bymelanie/" target="_blank" rel="noopener">Instagram</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
 
@@ -1875,7 +1876,7 @@ const bk=document.getElementById("bk"), body=document.getElementById("pbody"), l
 let st={}, lastFocus=null;
 let wantStaff=null;
 const PH="https://www.phorest.com/salon/hairbeautylounge1";const PHB=PH+"/book/service-selection";
-function phGo(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+let phT=0,phU="";function phGo(u){if(u===phU&&Date.now()-phT<1500)return;phU=u;phT=Date.now();const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
 function open(cat,svc){phGo(PHB);return;wantStaff=null;lastFocus=document.activeElement;st={step:1,cat:cat||null,items:[],staff:null,day:null,time:null,neu:null};
   if(svc&&cat){const f=S[cat].find(x=>x[0]===svc); if(f){st.items=[{c:cat,s:f}]; st.step=isRequest()?4:2; if(st.step===2&&staffFor().length===1){st.staff=staffFor()[0][0];st.step=3}}}
   bk.classList.add("open"); lockScroll(); if(history.state&&history.state.dlg)history.replaceState({bk:1},"");else if(!history.state||!history.state.bk)history.pushState({bk:1},""); render(); setTimeout(()=>document.getElementById("close").focus(),50);}
@@ -2088,7 +2089,7 @@ const SV={
  senioren:{t:"Für Seniorinnen & Senioren",img:"senior",v:4,cat:"Senioren",i:"Für alle ab 65 Jahren. Wir nehmen uns Zeit für Sie. Ihr Preis bleibt gleich, auch wenn unsere Preise steigen.",g:[["","Senioren"]]}
 };
 const svd=document.getElementById("svcp"),svin=document.getElementById("svcp-in");
-function openSvc(k){const d=SV[k];if(!d)return;
+let svT=0;function openSvc(k){const d=SV[k];if(!d)return;svT=Date.now();
  svin.innerHTML=`<div class="sphd" style="background-image:url(m_${d.img}.webp?v=${d.v||1})${d.pos?`;background-position:${d.pos}`:""}"><span class="kib">KI</span></div><h2 id="svcp-h" class="serif">${d.t}</h2><p class="pquote">${d.i}</p>${FOTO[k]?`<p class="pgal"><button type="button" class="galink" data-gal="${k}">Unsere Arbeiten ansehen →</button></p>`:""}`+
  d.g.map(([g,c,f,hot])=>{const rows=S[c].filter(([n])=>!f||f(n));if(!rows.length)return"";return (g?`<div class="kicker dark sg${hot?" hot":""}">${g}</div>`:"")+`<div class="slist${hot?" hot":""}">`+(d.x&&!hot?d.x.map(([a,b])=>`<div class="srow sx"><span class="n">${nm(a)}</span><span class="p">${b}</span></div>`).join(""):"")+rows.map(([n,p,i])=>`<button type="button" class="srow" data-book data-cat="${c}" data-svc="${n}"><span class="n">${nm(n)}${i&&i!=="Pflege-Extra"?`<small>${i}</small>`:""}</span><span class="p">${d.ab?"ab\u00A0":abP(n)}${eur(p)}</span></button>`).join("")+`</div>`+(c===d.cat&&NOTE[c]&&!hot?`<p class="pnote">Hinweis: ${NOTE[c]}</p>`:"")}).join("")+
  `<p class="pmwst">Alle Preise inkl. MwSt.</p><p class="pmwst storno">Termine über 60&nbsp;Minuten bitte spätestens 24&nbsp;Stunden vorher absagen. Sonst können wir anteilig 75&nbsp;€ pro gebuchter Stunde berechnen, höchstens den Leistungspreis – nicht für anderweitig vergebene Zeit oder unverschuldete Ausfälle. Geringeren oder keinen Schaden kann man nachweisen.</p><button class="btn wide" type="button" data-book data-cat="${d.cat}"${d.svc?` data-svc="${d.svc}"`:""}>Termin buchen</button><p class="qbcall">Online nichts Passendes gefunden?<br>${k==="senioren"?`<a href="tel:+49758151698">Rufen Sie uns an</a>`:`<a href="tel:+49758151698">Ruft uns an</a>`} – telefonisch klappt es fast immer.</p>`;
@@ -2096,7 +2097,7 @@ function openSvc(k){const d=SV[k];if(!d)return;
  showDlg(svd);svd.scrollTop=0}
 document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openSvc(b.dataset.open)));
 svd.querySelector(".lx").onclick=()=>svd.close();
-svd.addEventListener("click",e=>{if(e.target.closest("[data-book]")){svd.close();return}if(outside(svd,e))svd.close()});
+svd.addEventListener("click",e=>{if(e.target.closest("[data-book]")){svd.close();return}if(outside(svd,e)&&Date.now()-svT>500)svd.close()});
 /* Galerie nach Leistungen: echte Fotos aus dem Salon (FOTO), sonst Platzhalter */
 const gd=document.getElementById("gal"),GL={damen:"Damen",herren:"Herren",kinder:"Kinder",farbe:"Farbe",braut:"Braut",keratin:"Keratin",ext:"Extensions",brauen:"Make-up",makeup:"Permanent-Make-up",wax:"Waxing",senioren:"Senioren",produkte:"Produkte",videos:"Videos"};
 const FOTO={damen:["05","02","10b","09","11","12"],herren:["06"],farbe:["ba1","01b","04"],braut:["07"],ext:["ba2","ba3","15","14","03","08"],senioren:["13"],produkte:["regal"]};
