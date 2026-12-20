@@ -3,7 +3,7 @@
 <head>
 <script>/* ?de in der Adresse: Seite nicht automatisch übersetzen (zur Ansicht auf Deutsch) */if(/[?&]de(=|&|$)/.test(location.search)){document.documentElement.setAttribute("translate","no");document.documentElement.classList.add("notranslate");document.write('<meta name="google" content="notranslate">')}</script>
 <meta charset="utf-8">
-<script>/* Sprache DE/RU: ?de und ?ru in der Adresse, sonst die letzte Wahl */(()=>{const H=document.documentElement,q=location.search;let l="";try{l=localStorage.getItem("spr")||""}catch(e){}if(/[?&]ru(=|&|$)/.test(q)){l="ru";try{localStorage.setItem("spr","ru")}catch(e){}}if(/[?&]de(=|&|$)|original/.test(q))l="de";window._load=f=>{window._ruReady=f;if(window.RU)return f();const s=document.createElement("script");s.src="ru.js?v=2";s.onerror=()=>{H.classList.remove("ruw")};document.head.appendChild(s)};if(l==="ru"){H.lang="ru";H.classList.add("ruw");setTimeout(()=>H.classList.remove("ruw"),2500);_load(()=>{const go=()=>{RU.on();H.classList.remove("ruw")};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})}})()</script>
+<script>/* Sprache DE/RU: ?de und ?ru in der Adresse, sonst die letzte Wahl */(()=>{const H=document.documentElement,q=location.search;let l="";try{l=localStorage.getItem("spr")||""}catch(e){}if(/[?&]ru(=|&|$)/.test(q)){l="ru";try{localStorage.setItem("spr","ru")}catch(e){}}if(/[?&]de(=|&|$)|original/.test(q))l="de";window._load=f=>{window._ruReady=f;if(window.RU)return f();const s=document.createElement("script");s.src="ru.js?v=3";s.onerror=()=>{H.classList.remove("ruw")};document.head.appendChild(s)};if(l==="ru"){H.lang="ru";H.classList.add("ruw");setTimeout(()=>H.classList.remove("ruw"),2500);_load(()=>{const go=()=>{RU.on();H.classList.remove("ruw")};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f8f9">
 <script>if(/original/.test(location.search)){document.documentElement.setAttribute("translate","no");document.write('<meta name="google" content="notranslate">')}</script>
@@ -543,7 +543,7 @@ header{z-index:30}
 .hl .card .ph{transition:transform .8s ease}
 .mapwrap iframe{pointer-events:none}
 .mapgo{display:block!important;position:absolute;left:12px;top:12px;background:var(--white);color:var(--ink);text-decoration:none;font:600 14px Inter;padding:12px 16px;border-radius:999px;box-shadow:var(--shadow);z-index:2}
-.wunsch{margin:4px 0 14px}.wunsch label{font-size:13px;opacity:.85;display:block;margin-bottom:6px}
+.wunsch{margin:4px 0 14px}.wnote{font-size:13px;color:var(--muted);margin:8px 0 0}.wunsch label{font-size:13px;opacity:.85;display:block;margin-bottom:6px}
 .wrow{display:flex;align-items:center;gap:8px;max-width:180px}.wrow input{width:100%;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font:600 16px Inter}
 .gdemo{font-size:13px;opacity:.85;margin-top:10px}
 /* letzte Runde: Layout */
@@ -738,6 +738,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .hourscard{position:absolute;right:20px;top:20px;bottom:20px;width:300px;background:rgba(255,255,255,.97);border-radius:20px;padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center}
 .hourscard .hours{margin-top:10px}
 .today{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:8px}.today i{width:9px;height:9px;border-radius:50%;background:#3a9a5b}.today.closed i{background:#b4534f}
+.today.ask i{background:var(--gold)}.today.ask a{white-space:nowrap}
 .mapph{min-height:420px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:40px;background:linear-gradient(135deg,#ecebea,#dcdad8);color:var(--ink)}
 .mapph .pin{font-size:34px}.mapph small{color:var(--muted);max-width:280px}
 @media (max-width:900px){.mapph{min-height:300px}}
@@ -1366,6 +1367,7 @@ dialog.legal.ds .lx{position:sticky;top:0;float:right;margin:-20px -14px 0 0;bac
   .reviews .rv::-webkit-scrollbar{display:none}
   .reviews .rv .q{flex:0 0 84%;max-width:420px;scroll-snap-align:start;scroll-margin-left:20px}
   .reviews .rv{overflow-y:hidden!important}
+  .reviews .rv .q.reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
 
 /* Kennzeichnung KI-Bilder (Art. 50 KI-Verordnung): klein, unten rechts */
@@ -1719,7 +1721,7 @@ html[lang="ru"] .gchips{flex-wrap:wrap}
           <p style="margin:12px 0 18px">Kauft eure Geschenkkarte online und verschenkt sie per E-Mail, zum Ausdrucken oder direkt aufs Handy. Geschenkkarten bekommt ihr außerdem bei uns im Salon.</p>
           <div class="amts" id="amts"><button class="amt on">50&nbsp;€</button><button class="amt">100&nbsp;€</button><button class="amt">150&nbsp;€</button><button class="amt" data-w="1">Wunschbetrag</button></div>
           <p class="gbnote">Beim Online-Kauf kommen 5&nbsp;% dazu&nbsp;· <span id="gbonus">Wert 52,50&nbsp;€</span></p>
-          <div class="wunsch" id="wunsch" hidden><label for="wbet">Euer Betrag</label><div class="wrow"><input id="wbet" type="number" min="10" max="1000" step="5" inputmode="numeric" placeholder="75"><span>€</span></div></div>
+          <div class="wunsch" id="wunsch" hidden><label for="wbet">Euer Betrag</label><div class="wrow"><input id="wbet" type="number" min="10" max="1000" step="5" inputmode="numeric" placeholder="75"><span>€</span></div><p class="wnote">Den Betrag wählt ihr bei Phorest</p></div>
           <button class="btn gold" id="gbuy">Geschenkkarte kaufen</button>
           <p class="gdemo" id="gdemo" hidden>Demo: Im echten Shop geht es hier direkt zum Kauf der Geschenkkarte über Phorest.</p>
         </div>
@@ -2031,7 +2033,8 @@ const stk=document.querySelector(".sticky");{const qg=document.getElementById("q
  const f=x=>String(x/60|0)+":"+String(x%60).padStart(2,"0");
  const nextOpen=()=>{for(let k=1;k<8;k++){const t=new Date(n);t.setDate(n.getDate()+k);const h=hoursOf(t);if(!h.length&&t.getDay()===6&&!feiertag(t))return " · samstags im Zwei\u2011Wochen\u2011Rhythmus 9\u2060–\u206013\u00A0Uhr";if(h.length)return " · "+(k===1?"morgen":t.toLocaleDateString("de-DE",{weekday:"long"}))+"\u00A0ab\u00A0"+f(h[0][0])+"\u00A0Uhr"}return ""};
  const cur=iv.find(([o,c])=>m>=o&&m<c),later=iv.find(([o])=>m<o);
- if(feiertag(n)){el.classList.add("closed");el.innerHTML=`<i></i>Heute Feiertag · geschlossen${nextOpen()}`}
+ if(n.getMonth()===11&&(n.getDate()===24||n.getDate()===31)){el.classList.add("ask");el.innerHTML=`<i></i><span>Heute fragt bitte telefonisch nach den Öffnungszeiten: <a href="tel:+49758151698">07581&nbsp;51698</a></span>`}
+ else if(feiertag(n)){el.classList.add("closed");el.innerHTML=`<i></i>Heute Feiertag · geschlossen${nextOpen()}`}
  else if(cur){el.innerHTML=`<i></i>Heute geöffnet bis&nbsp;${f(cur[1])}&nbsp;Uhr`}
  else if(n.getDay()===6&&!iv.length&&m<780){if(m<540)el.classList.add("closed");el.innerHTML=`<i></i>Samstags im Zwei&#8209;Wochen&#8209;Rhythmus 9&#8288;–&#8288;13&nbsp;Uhr&nbsp;· ruft kurz an`}
  else{el.classList.add("closed");el.innerHTML=`<i></i>${later?(iv[0][0]<m?"Mittagspause · wieder geöffnet ab\u00A0":"Öffnet heute um\u00A0")+f(later[0])+"&nbsp;Uhr":(iv.length||n.getDay()===6?"Jetzt geschlossen":"Heute geschlossen")+nextOpen()}`}
@@ -2173,7 +2176,7 @@ document.querySelectorAll(".amt").forEach(b=>b.onclick=()=>{document.querySelect
  const T=["<b>Montag, Dienstag, Donnerstag, Freitag:</b> <span class=\"nw\">9:00–12:00</span> und <span class=\"nw\">13:00–18:00&nbsp;Uhr</span>","<b>Mittwoch:</b> <span class=\"nw\">9:00–12:00&nbsp;Uhr</span>","<b>1. Samstag im Monat:</b> <span class=\"nw\">9:00–16:00&nbsp;Uhr</span>","<b>Weitere Samstage:</b> alle zwei Wochen <span class=\"nw\">9:00–13:00&nbsp;Uhr</span>","<b>Sonntag:</b> geschlossen"];
  const rows=[...box.querySelectorAll(".hrow")];
  const pick=i=>{rows.forEach((r,k)=>{r.classList.toggle("sel",k===i);r.setAttribute("aria-pressed",k===i)});out.innerHTML=T[i]};
- const d=new Date(),w=d.getDay();pick(w===0?4:w===3?1:w===6?(d.getDate()<=7?2:3):0);
+ const d=new Date(),w=d.getDay(),t0=w===0?4:w===3?1:w===6?(d.getDate()<=7?2:3):0;rows.forEach((r,k)=>{r.classList.toggle("sel",k===t0);r.setAttribute("aria-pressed",k===t0)});
  rows.forEach((r,k)=>r.addEventListener("click",()=>{if(!box.classList.contains("hready"))return;pick(k);r.blur&&matchMedia("(hover:none)").matches&&r.blur()}));
  const wrap=box.closest(".reveal")||box.closest(".mapwrap");
  const ready=()=>setTimeout(()=>box.classList.add("hready"),900);
@@ -2199,7 +2202,7 @@ const keep=f=>{const y=(document.querySelector("header")||document.body).getBoun
 B.forEach(b=>b.addEventListener("click",()=>{const l=b.dataset.spr;if(l===H.lang)return;try{localStorage.setItem("spr",l)}catch(e){}
 if(/translated-/.test(H.className)||/[?&](de|ru)(=|&|$)/.test(location.search)){location.href=location.pathname+(l==="ru"?"?ru":"");return}
 if(l==="ru")_load(()=>keep(()=>RU.on()));else keep(()=>RU.off())}))
-if(H.lang!=="ru")addEventListener("load",()=>setTimeout(()=>{const l=document.createElement("link");l.rel="prefetch";l.href="ru.js?v=2";document.head.appendChild(l)},1500))})();
+if(H.lang!=="ru")addEventListener("load",()=>setTimeout(()=>{const l=document.createElement("link");l.rel="prefetch";l.href="ru.js?v=3";document.head.appendChild(l)},1500))})();
 </script>
 </body>
 </html>
