@@ -2031,7 +2031,7 @@ const stk=document.querySelector(".sticky");{const qg=document.getElementById("q
 /* Karte erst nach Klick, Status heute */
 (()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes(),iv=hoursOf(n),el=document.getElementById("today");
  const f=x=>String(x/60|0)+":"+String(x%60).padStart(2,"0");
- const nextOpen=()=>{for(let k=1;k<8;k++){const t=new Date(n);t.setDate(n.getDate()+k);const h=hoursOf(t);if(!h.length&&t.getDay()===6&&!feiertag(t))return " · samstags im Zwei\u2011Wochen\u2011Rhythmus 9\u2060–\u206013\u00A0Uhr";if(h.length)return " · "+(k===1?"morgen":t.toLocaleDateString("de-DE",{weekday:"long"}))+"\u00A0ab\u00A0"+f(h[0][0])+"\u00A0Uhr"}return ""};
+ const nextOpen=()=>{for(let k=1;k<8;k++){const t=new Date(n);t.setDate(n.getDate()+k);if(t.getMonth()===11&&(t.getDate()===24||t.getDate()===31))return "";const h=hoursOf(t);if(!h.length&&t.getDay()===6&&!feiertag(t))return " · samstags im Zwei\u2011Wochen\u2011Rhythmus 9\u2060–\u206013\u00A0Uhr";if(h.length)return " · "+(k===1?"morgen":t.toLocaleDateString("de-DE",{weekday:"long"}))+"\u00A0ab\u00A0"+f(h[0][0])+"\u00A0Uhr"}return ""};
  const cur=iv.find(([o,c])=>m>=o&&m<c),later=iv.find(([o])=>m<o);
  if(n.getMonth()===11&&(n.getDate()===24||n.getDate()===31)){el.classList.add("ask");el.innerHTML=`<i></i><span>Heute fragt bitte telefonisch nach den Öffnungszeiten: <a href="tel:+49758151698">07581&nbsp;51698</a></span>`}
  else if(feiertag(n)){el.classList.add("closed");el.innerHTML=`<i></i>Heute Feiertag · geschlossen${nextOpen()}`}
@@ -2119,7 +2119,8 @@ function baSet(t,p){p=Math.max(0,Math.min(100,p));t.style.setProperty("--p",p+"%
 let BAT=null,BAX=0,BAM=false;
 document.addEventListener("pointerdown",e=>{const t=e.target.closest(".gph.ba");if(!t)return;BAT=t;BAX=e.clientX;BAM=false;try{t.setPointerCapture(e.pointerId)}catch(_){}});
 document.addEventListener("pointermove",e=>{if(!BAT)return;if(!BAM&&Math.abs(e.clientX-BAX)<6)return;BAM=true;const r=BAT.getBoundingClientRect();baSet(BAT,(e.clientX-r.left)/r.width*100)});
-document.addEventListener("pointerup",e=>{const t=BAT;if(!t||BAM)return;if(t.closest("dialog")){const r=t.getBoundingClientRect();baSet(t,(e.clientX-r.left)/r.width*100)}else lbOpen(t)});
+document.addEventListener("pointerup",e=>{const t=BAT;if(!t||BAM)return;if(t.closest("dialog")){const r=t.getBoundingClientRect();baSet(t,(e.clientX-r.left)/r.width*100)}});
+document.addEventListener("click",e=>{const t=e.target.closest(".gph.ba");if(t&&!BAM&&!t.closest("dialog"))lbOpen(t)});
 ["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>{setTimeout(()=>{BAT=null},0)}));
 document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest(".gph.ba");if(!t)return;if((e.key==="Enter"||e.key===" ")&&!t.closest("dialog")){e.preventDefault();lbOpen(t);return}const v=+t.getAttribute("aria-valuenow");if(e.key==="ArrowLeft"){e.preventDefault();baSet(t,v-5)}if(e.key==="ArrowRight"){e.preventDefault();baSet(t,v+5)}});
 /* Foto/Video in groß: Klick auf eine Kachel, Pfeile und Esc */
