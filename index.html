@@ -3,7 +3,7 @@
 <head>
 <script>/* ?de in der Adresse: Seite nicht automatisch übersetzen (zur Ansicht auf Deutsch) */if(/[?&]de(=|&|$)/.test(location.search)){document.documentElement.setAttribute("translate","no");document.documentElement.classList.add("notranslate");document.write('<meta name="google" content="notranslate">')}</script>
 <meta charset="utf-8">
-<script>/* Sprache DE/RU: ?de und ?ru in der Adresse, sonst die letzte Wahl */(()=>{const H=document.documentElement,q=location.search;let l="";try{l=localStorage.getItem("spr")||""}catch(e){}if(/[?&]ru(=|&|$)/.test(q)){l="ru";try{localStorage.setItem("spr","ru")}catch(e){}}if(/[?&]de(=|&|$)|original/.test(q))l="de";window._load=f=>{window._ruReady=f;if(window.RU)return f();const s=document.createElement("script");s.src="ru.js?v=3";s.onerror=()=>{H.classList.remove("ruw")};document.head.appendChild(s)};if(l==="ru"){H.lang="ru";H.classList.add("ruw");setTimeout(()=>H.classList.remove("ruw"),2500);_load(()=>{const go=()=>{RU.on();H.classList.remove("ruw")};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})}})()</script>
+<script>/* Sprache DE/RU: ?de und ?ru in der Adresse, sonst die letzte Wahl */(()=>{const H=document.documentElement,q=location.search;let l="";try{l=localStorage.getItem("spr")||""}catch(e){}if(/[?&]ru(=|&|$)/.test(q)){l="ru";try{localStorage.setItem("spr","ru")}catch(e){}}if(/[?&]de(=|&|$)|original/.test(q))l="de";window._load=f=>{window._ruReady=f;if(window.RU)return f();const s=document.createElement("script");s.src="ru.js?v=4";s.onerror=()=>{H.classList.remove("ruw")};document.head.appendChild(s)};if(l==="ru"){H.lang="ru";H.classList.add("ruw");setTimeout(()=>H.classList.remove("ruw"),2500);_load(()=>{const go=()=>{RU.on();H.classList.remove("ruw")};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go()})}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f8f9">
 <script>if(/original/.test(location.search)){document.documentElement.setAttribute("translate","no");document.write('<meta name="google" content="notranslate">')}</script>
@@ -1382,7 +1382,8 @@ dialog.legal.ds .lx{position:sticky;top:0;float:right;margin:-20px -14px 0 0;bac
 .btn:hover,.btn.gold:hover,.btn.light:hover,.btn.small:hover,.voucher #gbuy:hover,.qblink:hover{background:linear-gradient(180deg,#ffffff,#e6ecf1)!important;border-color:#8a96a2!important;color:var(--ink)!important;box-shadow:0 12px 24px -14px rgba(40,55,70,.45)!important}
 .btn.light:hover{border:1px solid #8a96a2!important}
 /* Runde 4 (30.10) */
-#team{padding-bottom:0}
+#team{padding-bottom:88px}
+@media (max-width:900px){#team{padding-bottom:64px}}
 .svcp .btn.wide+.qbcall{margin-top:22px!important}
 @media (max-width:900px) and (max-height:500px){.sticky{display:none!important}.svcp .sphd{height:110px}}
 .kib.kih{text-shadow:0 1px 3px rgba(0,0,0,.55)}
@@ -1748,7 +1749,7 @@ html[lang="ru"] .gchips{flex-wrap:wrap}
         <div class="hourscard">
           <div class="kicker dark">Öffnungszeiten</div><div class="today" id="today"></div>
           <div class="hours" role="group" aria-label="Öffnungszeiten nach Tagen"><button type="button" class="hrow" data-h="0" aria-pressed="false"><span>Mo, Di, Do, Fr</span><span>9:00–12:00&nbsp;Uhr<br>13:00–18:00&nbsp;Uhr</span></button><button type="button" class="hrow" data-h="1" aria-pressed="false"><span>Mittwoch</span><span>9:00–12:00&nbsp;Uhr</span></button><button type="button" class="hrow" data-h="2" aria-pressed="false"><span>1. Samstag im Monat</span><span>9:00–16:00&nbsp;Uhr</span></button><button type="button" class="hrow" data-h="3" aria-pressed="false"><span>Weitere Samstage</span><span>9:00–13:00&nbsp;Uhr<br><small>Alle zwei Wochen</small></span></button><button type="button" class="hrow" data-h="4" aria-pressed="false"><span>Sonntag</span><span>Geschlossen</span></button></div><p class="hsel" id="hsel" aria-live="polite"></p>
-          <p class="paynote">Bei uns könnt ihr auch mit Karte zahlen.</p>
+          <p class="paynote">Kartenzahlung möglich.</p>
           <button class="btn gold" data-book style="margin-top:16px">Termin online buchen</button>
         </div>
       </div>
@@ -2203,7 +2204,7 @@ const keep=f=>{const y=(document.querySelector("header")||document.body).getBoun
 B.forEach(b=>b.addEventListener("click",()=>{const l=b.dataset.spr;if(l===H.lang)return;try{localStorage.setItem("spr",l)}catch(e){}
 if(/translated-/.test(H.className)||/[?&](de|ru)(=|&|$)/.test(location.search)){location.href=location.pathname+(l==="ru"?"?ru":"");return}
 if(l==="ru")_load(()=>keep(()=>RU.on()));else keep(()=>RU.off())}))
-if(H.lang!=="ru")addEventListener("load",()=>setTimeout(()=>{const l=document.createElement("link");l.rel="prefetch";l.href="ru.js?v=3";document.head.appendChild(l)},1500))})();
+if(H.lang!=="ru")addEventListener("load",()=>setTimeout(()=>{const l=document.createElement("link");l.rel="prefetch";l.href="ru.js?v=4";document.head.appendChild(l)},1500))})();
 </script>
 </body>
 </html>
